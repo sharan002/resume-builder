@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🎓 Ultimate Resume Builder | 10 Dynamic Templates + Custom Sections</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      padding: 24px 20px;
+    }
+
+    .app {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      background: transparent;
+    }
+
+    /* LEFT FORM PANEL */
+    .form-panel {
+      flex: 1.2;
+      min-width: 320px;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      padding: 24px 28px;
+      height: calc(100vh - 48px);
+      overflow-y: auto;
+      transition: all 0.2s;
+    }
+
+    .form-panel h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1e293b, #2d3a4b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 24px;
+      border-left: 5px solid #3b82f6;
+      padding-left: 16px;
+    }
+
+    .form-section {
+      margin-bottom: 28px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 20px;
+    }
+
+    .form-section h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    .dynamic-list {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .entry-card {
+      background: white;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #eef2ff;
+    }
+
+    .custom-section-card {
+      cursor: grab;
+    }
+
+    .custom-section-card.dragging {
+      opacity: 0.55;
+    }
+
+    .custom-drag-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .entry-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .btn-icon {
+      background: #fee2e2;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #b91c1c;
+      transition: 0.2s;
+    }
+
+    .btn-icon i {
+      margin-right: 5px;
+    }
+
+    .btn-icon:hover {
+      background: #fecaca;
+    }
+
+    .btn-add {
+      background: #eef2ff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      margin-top: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #1e40af;
+      transition: 0.2s;
+    }
+
+    .btn-add i {
+      margin-right: 6px;
+    }
+
+    .btn-add:hover {
+      background: #d9e6ff;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .skill-chip {
+      background: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-chip i {
+      cursor: pointer;
+      color: #0284c7;
+      font-size: 0.7rem;
+    }
+
+    .skill-input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* RIGHT PREVIEW PANEL */
+    .preview-panel {
+      flex: 2;
+      min-width: 520px;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+      padding: 20px 28px;
+      height: calc(100vh - 48px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .template-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    .template-selector {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f1f5f9;
+      padding: 6px 16px;
+      border-radius: 60px;
+    }
+
+    .template-selector label {
+      font-weight: 600;
+    }
+
+    select {
+      padding: 8px 20px;
+      border-radius: 40px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .download-btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-btn:hover {
+      background: #1e293b;
+      transform: scale(1.02);
+    }
+
+    #resumePreview {
+      background: white;
+      border-radius: 24px;
+      transition: all 0.2s;
+      min-height: 600px;
+    }
+
+    /* Improved spacing between sections - globally applied to preview */
+    #resumePreview .resume-section-block {
+      margin-bottom: 28px;
+    }
+    #resumePreview .resume-section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Custom sections inherit parent styling - no extra backgrounds or borders */
+    .resume-custom-sections {
+      margin-top: 28px;
+    }
+    .resume-custom-section {
+      margin-bottom: 24px;
+      cursor: grab;
+    }
+    #resumePreview .resume-section-block {
+      cursor: grab;
+    }
+    #resumePreview .resume-section-block.dragging {
+      opacity: 0.55;
+    }
+    .resume-custom-section.dragging {
+      opacity: 0.55;
+    }
+    .resume-custom-drop-zone.drag-over {
+      outline: 2px dashed #3b82f6;
+      outline-offset: 8px;
+    }
+    .resume-custom-section h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+      font-family: inherit;
+    }
+    .resume-custom-section p {
+      margin: 0;
+      line-height: 1.5;
+      white-space: pre-line;
+      font-family: inherit;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+        margin: 0;
+      }
+      .form-panel, .template-header, .download-btn, .template-selector, .btn-add, .btn-icon, .skill-input-area {
+        display: none !important;
+      }
+      .preview-panel {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      #resumePreview {
+        transform: scale(1);
+        margin: 0;
+        padding: 0.2in;
+      }
+      .app {
+        display: block;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- LEFT: FORM PANEL -->
+  <div class="form-panel">
+    <h2><i class="fas fa-pen-fancy"></i> Resume Builder</h2>
+    <div class="form-section">
+      <h3><i class="fas fa-user-circle"></i> Personal Details</h3>
+      <div class="input-group"><label>Full Name</label><input type="text" id="fullName" placeholder="Alex Johnson"></div>
+      <div class="input-group"><label>Professional Title</label><input type="text" id="jobTitle" placeholder="Full Stack Developer"></div>
+      <div class="input-group"><label>Email</label><input type="email" id="email" placeholder="alex@example.com"></div>
+      <div class="input-group"><label>Phone</label><input type="text" id="phone" placeholder="+1 234 567 890"></div>
+      <div class="input-group"><label>Address</label><input type="text" id="address" placeholder="San Francisco, CA"></div>
+      <div class="input-group"><label>Professional Summary</label><textarea id="summary" rows="3" placeholder="Creative and results-driven developer with 5+ years of experience..."></textarea></div>
+    </div>
+
+    <div class="form-section">
+      <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+      <div id="educationContainer"></div>
+      <button class="btn-add" id="addEducationBtn"><i class="fas fa-plus-circle"></i> Add Education</button>
+    </div>
+
+    <div class="form-section">
+      <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+      <div id="experienceContainer"></div>
+      <button class="btn-add" id="addExperienceBtn"><i class="fas fa-plus-circle"></i> Add Experience</button>
+    </div>
+
+    <div class="form-section">
+      <h3><i class="fas fa-code"></i> Skills</h3>
+      <div id="skillsWrapper" class="skill-chips"></div>
+      <div class="skill-input-area">
+        <input type="text" id="newSkillInput" placeholder="e.g., React, Python" style="flex:1">
+        <button class="btn-add" id="addSkillBtn" style="margin:0"><i class="fas fa-plus"></i> Add</button>
+      </div>
+    </div>
+
+    <!-- CUSTOM SECTIONS SECTION -->
+    <div class="form-section">
+      <h3><i class="fas fa-puzzle-piece"></i> Custom Sections</h3>
+      <div id="customSectionsContainer"></div>
+      <button class="btn-add" id="addCustomSectionBtn"><i class="fas fa-plus-circle"></i> Add Custom Section</button>
+      <p style="font-size: 0.7rem; color: #475569; margin-top: 10px;"><i class="fas fa-info-circle"></i> Add extra sections like Projects, Certifications, Languages. They will appear at the bottom of the resume.</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: PREVIEW + TEMPLATE SELECTOR -->
+  <div class="preview-panel">
+    <div class="template-header">
+      <div class="template-selector">
+        <label><i class="fas fa-palette"></i> Template:</label>
+        <select id="templateSelect">
+          <option value="0">✨ Classic Professional</option>
+          <option value="1">🌿 Modern Minimal</option>
+          <option value="2">📌 Sidebar Dark/Light</option>
+          <option value="3">🕊️ Elegant Serif</option>
+          <option value="4">💎 Blue Horizon</option>
+          <option value="5">🎨 Creative Bold</option>
+          <option value="6">⚡ Tech Monospace</option>
+          <option value="7">🌊 Two-Column Balanced</option>
+          <option value="8">🏆 Executive Luxury</option>
+          <option value="9">🍃 Clean Card Style</option>
+        </select>
+      </div>
+      <button class="download-btn" id="downloadPDFbtn"><i class="fas fa-download"></i> Download as PDF</button>
+    </div>
+    <div id="resumePreview"></div>
+  </div>
+</div>
+
+<script>
+  // ---------- DATA MODEL (with customSections) ----------
+  let resumeData = {
+    fullName: "Olivia Martinez",
+    jobTitle: "Product Designer & Frontend Lead",
+    email: "olivia.m@creativestudio.com",
+    phone: "+1 (415) 789-2341",
+    address: "San Francisco, CA",
+    summary: "Design-minded product leader with 7+ years creating user-centered digital experiences. Passionate about bridging design and development, fostering cross-functional collaboration.",
+    education: [
+      { degree: "BFA in Interactive Design", institution: "California College of Arts", year: "2015-2019" },
+      { degree: "UX Certification", institution: "Nielsen Norman Group", year: "2021" }
+    ],
+    experience: [
+      { title: "Senior Product Designer", company: "Figma Studio", startDate: "2022", endDate: "Present", description: "Lead design system initiatives, collaborated with engineering to ship 10+ features, increased user engagement by 35%." },
+      { title: "UI/UX Designer", company: "Creative Agency Co", startDate: "2019", endDate: "2022", description: "Designed responsive web apps, conducted user research, improved conversion rates by 22%." }
+    ],
+    skills: ["Figma", "Adobe XD", "React", "Tailwind CSS", "User Research", "Prototyping"],
+    customSections: [],   // each: { title: string, content: string }
+    sectionOrder: ["summary", "education", "experience", "skills"],
+    sectionPlacement: {}
+  };
+
+  let currentTemplate = 0;
+
+  // Helper: escape HTML
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // ---------- RENDER FORM: EDUCATION, EXPERIENCE, SKILLS, CUSTOM SECTIONS ----------
+  function renderEducationForm() {
+    const container = document.getElementById('educationContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    resumeData.education.forEach((edu, idx) => {
+      const div = document.createElement('div');
+      div.className = 'entry-card';
+      div.innerHTML = `
+        <div class="input-group"><label>Degree/Certificate</label><input type="text" class="edu-degree" value="${escapeHtml(edu.degree)}" data-index="${idx}" data-field="degree"></div>
+        <div class="input-group"><label>Institution</label><input type="text" class="edu-institution" value="${escapeHtml(edu.institution)}" data-index="${idx}" data-field="institution"></div>
+        <div class="input-group"><label>Year / Duration</label><input type="text" class="edu-year" value="${escapeHtml(edu.year)}" data-index="${idx}" data-field="year"></div>
+        <div class="entry-actions"><button class="btn-icon remove-education" data-index="${idx}"><i class="fas fa-trash-alt"></i> Remove</button></div>
+      `;
+      container.appendChild(div);
+    });
+    document.querySelectorAll('.edu-degree, .edu-institution, .edu-year').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        const idx = parseInt(inp.dataset.index);
+        const field = inp.dataset.field;
+        if (!isNaN(idx) && resumeData.education[idx]) {
+          resumeData.education[idx][field] = inp.value;
+          updatePreview();
+        }
+      });
+    });
+    document.querySelectorAll('.remove-education').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(btn.dataset.index);
+        if (!isNaN(idx)) {
+          resumeData.education.splice(idx, 1);
+          renderEducationForm();
+          updatePreview();
+        }
+      });
+    });
+  }
+
+  function renderExperienceForm() {
+    const container = document.getElementById('experienceContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    resumeData.experience.forEach((exp, idx) => {
+      const div = document.createElement('div');
+      div.className = 'entry-card';
+      div.innerHTML = `
+        <div class="input-group"><label>Job Title</label><input type="text" class="exp-title" value="${escapeHtml(exp.title)}" data-index="${idx}" data-field="title"></div>
+        <div class="input-group"><label>Company</label><input type="text" class="exp-company" value="${escapeHtml(exp.company)}" data-index="${idx}" data-field="company"></div>
+        <div class="input-group"><label>Period (e.g., 2020-2023)</label><input type="text" class="exp-dates" value="${escapeHtml(exp.startDate + (exp.endDate ? ' - ' + exp.endDate : ''))}" placeholder="Start - End"></div>
+        <div class="input-group"><label>Description</label><textarea rows="2" class="exp-desc" data-index="${idx}" data-field="description">${escapeHtml(exp.description)}</textarea></div>
+        <div class="entry-actions"><button class="btn-icon remove-experience" data-index="${idx}"><i class="fas fa-trash-alt"></i> Remove</button></div>
+      `;
+      container.appendChild(div);
+    });
+    document.querySelectorAll('.exp-title, .exp-company, .exp-dates, .exp-desc').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        const idx = parseInt(inp.dataset.index);
+        const field = inp.dataset.field;
+        if (!isNaN(idx) && resumeData.experience[idx]) {
+          if(field === 'title' || field === 'company' || field === 'description') resumeData.experience[idx][field] = inp.value;
+          else if(field === 'dates') {
+            let parts = inp.value.split('-');
+            resumeData.experience[idx].startDate = parts[0]?.trim() || '';
+            resumeData.experience[idx].endDate = parts[1]?.trim() || '';
+          }
+          updatePreview();
+        }
+      });
+    });
+    document.querySelectorAll('.remove-experience').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(btn.dataset.index);
+        if (!isNaN(idx)) {
+          resumeData.experience.splice(idx, 1);
+          renderExperienceForm();
+          updatePreview();
+        }
+      });
+    });
+  }
+
+  function renderSkillsUI() {
+    const wrapper = document.getElementById('skillsWrapper');
+    if (!wrapper) return;
+    wrapper.innerHTML = '';
+    resumeData.skills.forEach((skill, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'skill-chip';
+      chip.innerHTML = `${escapeHtml(skill)} <i class="fas fa-times-circle remove-skill" data-skill="${escapeHtml(skill)}" style="cursor:pointer"></i>`;
+      wrapper.appendChild(chip);
+    });
+    document.querySelectorAll('.remove-skill').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const skillName = el.dataset.skill;
+        resumeData.skills = resumeData.skills.filter(s => s !== skillName);
+        renderSkillsUI();
+        updatePreview();
+      });
+    });
+  }
+
+  // RENDER CUSTOM SECTIONS FORM (dynamic add / edit / remove)
+  function renderCustomSectionsForm() {
+    const container = document.getElementById('customSectionsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    resumeData.customSections.forEach((section, idx) => {
+      const div = document.createElement('div');
+      div.className = 'entry-card custom-section-card';
+      div.dataset.index = idx;
+      div.innerHTML = `
+        <div class="custom-drag-handle" draggable="true" data-index="${idx}"><i class="fas fa-grip-lines"></i> Drag to reorder</div>
+        <div class="input-group"><label>Section Title</label><input type="text" class="custom-title" value="${escapeHtml(section.title)}" data-index="${idx}"></div>
+        <div class="input-group"><label>Content (supports line breaks)</label><textarea rows="3" class="custom-content" data-index="${idx}" placeholder="Describe achievements, details...">${escapeHtml(section.content)}</textarea></div>
+        <div class="entry-actions"><button class="btn-icon remove-custom" data-index="${idx}"><i class="fas fa-trash-alt"></i> Remove Section</button></div>
+      `;
+      container.appendChild(div);
+    });
+    // attach events
+    document.querySelectorAll('.custom-title').forEach(inp => {
+      inp.addEventListener('input', (e) => {
+        const idx = parseInt(inp.dataset.index);
+        if (!isNaN(idx) && resumeData.customSections[idx]) {
+          resumeData.customSections[idx].title = inp.value;
+          updatePreview();
+        }
+      });
+    });
+    document.querySelectorAll('.custom-content').forEach(ta => {
+      ta.addEventListener('input', (e) => {
+        const idx = parseInt(ta.dataset.index);
+        if (!isNaN(idx) && resumeData.customSections[idx]) {
+          resumeData.customSections[idx].content = ta.value;
+          updatePreview();
+        }
+      });
+    });
+    document.querySelectorAll('.remove-custom').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(btn.dataset.index);
+        if (!isNaN(idx)) {
+          resumeData.customSections.splice(idx, 1);
+          renderCustomSectionsForm();
+          updatePreview();
+        }
+      });
+    });
+    document.querySelectorAll('.custom-section-card').forEach(card => {
+      const handle = card.querySelector('.custom-drag-handle');
+      handle?.addEventListener('dragstart', (e) => {
+        card.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', handle.dataset.index);
+      });
+      handle?.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+      });
+      card.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+      card.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
+        const toIndex = parseInt(card.dataset.index);
+        if (Number.isNaN(fromIndex) || Number.isNaN(toIndex) || fromIndex === toIndex) return;
+        const [movedSection] = resumeData.customSections.splice(fromIndex, 1);
+        resumeData.customSections.splice(toIndex, 0, movedSection);
+        renderCustomSectionsForm();
+        updatePreview();
+      });
+    });
+  }
+
+  // bind personal fields
+  function bindPersonalFields() {
+    const personalIds = ['fullName', 'jobTitle', 'email', 'phone', 'address', 'summary'];
+    personalIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.value = resumeData[id] || '';
+        el.addEventListener('input', (e) => {
+          resumeData[id] = e.target.value;
+          updatePreview();
+        });
+      }
+    });
+  }
+
+  // Helper to generate custom sections HTML (now clean, inherits template styling)
+  function generateCustomSectionsHTML(customSections, placement = 'main') {
+    if (!customSections.length) return '';
+    let hasContent = false;
+    let html = `<div class="resume-custom-sections">`;
+    customSections.forEach(section => {
+      const sectionPlacement = section.placement || 'main';
+      if (placement !== 'all' && sectionPlacement !== placement) return;
+      if (!section.title.trim() && !section.content.trim()) return;
+      hasContent = true;
+      html += `
+        <div class="resume-custom-section" draggable="true" data-custom-index="${resumeData.customSections.indexOf(section)}">
+          <h4>${escapeHtml(section.title || 'Section')}</h4>
+          <p>${escapeHtml(section.content || '').replace(/\n/g, '<br>')}</p>
+        </div>
+      `;
+    });
+    html += `</div>`;
+    if (!hasContent) return '';
+    return html;
+  }
+
+  // ********** 10 DYNAMIC TEMPLATES (each section now wrapped in .resume-section-block for consistent spacing) **********
+  // Helper to wrap section content with margin-bottom
+  function wrapSection(content, sectionId) {
+    const idAttr = sectionId ? ` data-section-id="${sectionId}" draggable="true"` : '';
+    return `<div class="resume-section-block"${idAttr}>${content}</div>`;
+  }
+
+  const templatesRender = [
+    // 0: Classic Professional
+    (d) => `<div class="tmpl-classic" style="font-family:'Inter',sans-serif; padding:24px; background:white; border-radius:16px;">
+      <h1 style="font-size:2rem; margin-bottom:4px;">${escapeHtml(d.fullName)}</h1>
+      <h3 style="color:#2c3e66;">${escapeHtml(d.jobTitle)}</h3>
+      <hr style="margin:16px 0">
+      <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;"><div><i class="fas fa-envelope"></i> ${escapeHtml(d.email)}</div><div><i class="fas fa-phone"></i> ${escapeHtml(d.phone)}</div><div><i class="fas fa-map-marker-alt"></i> ${escapeHtml(d.address)}</div></div>
+      ${wrapSection(`<p style="margin:0">${escapeHtml(d.summary)}</p>`, 'summary')}
+      ${wrapSection(`<h3>🎓 Education</h3>${d.education.map(e=>`<p><b>${escapeHtml(e.degree)}</b> – ${escapeHtml(e.institution)} (${escapeHtml(e.year)})</p>`).join('')}`, 'education')}
+      ${wrapSection(`<h3>💼 Experience</h3>${d.experience.map(ex=>`<p><b>${escapeHtml(ex.title)}</b> @ ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})<br><small>${escapeHtml(ex.description)}</small></p>`).join('')}`, 'experience')}
+      ${wrapSection(`<h3>🔧 Skills</h3><p>${d.skills.map(s=>`<span style="background:#eef2ff; padding:4px 10px; border-radius:20px; margin:4px; display:inline-block;">${escapeHtml(s)}</span>`).join('')}</p>`, 'skills')}
+    </div>`,
+    // 1: Modern Minimal
+    (d) => `<div style="background:#fef9f0; padding:28px; font-family:'Inter',sans-serif;">
+      <div style="border-left:6px solid #f97316; padding-left:20px; margin-bottom:20px;"><h1 style="font-weight:300; letter-spacing:-1px;">${escapeHtml(d.fullName)}</h1><p style="color:#ea580c;">${escapeHtml(d.jobTitle)}</p></div>
+      <div style="margin-bottom:20px; display:flex; gap:15px; flex-wrap:wrap;">📧 ${escapeHtml(d.email)} &nbsp; 📞 ${escapeHtml(d.phone)} &nbsp; 📍 ${escapeHtml(d.address)}</div>
+      ${wrapSection(`<p><strong>Profile</strong><br>${escapeHtml(d.summary)}</p>`, 'summary')}
+      ${wrapSection(`<div><strong>Education</strong>${d.education.map(e=>`<div>• ${escapeHtml(e.degree)} - ${escapeHtml(e.institution)} (${escapeHtml(e.year)})</div>`).join('')}</div>`, 'education')}
+      ${wrapSection(`<div><strong>Experience</strong>${d.experience.map(ex=>`<div><b>${escapeHtml(ex.title)}</b> at ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})<div>${escapeHtml(ex.description)}</div></div>`).join('')}</div>`, 'experience')}
+      ${wrapSection(`<div><strong>Core Skills</strong><div>${d.skills.map(s=>`<span style="background:#f1f5f9; border-radius:20px; padding:4px 12px; margin:4px; display:inline-block;">${escapeHtml(s)}</span>`).join('')}</div></div>`, 'skills')}
+    </div>`,
+    // 2: Sidebar Dark/Light (grid layout - we need to ensure spacing inside)
+    (d) => `<div style="display:grid; grid-template-columns:1fr 2.2fr; gap:0; background:#f7f7fc; font-family:'Inter'">
+      <div style="background:#1e293b; color:white; padding:24px;"><h2>${escapeHtml(d.fullName)}</h2><p><i class="fas fa-briefcase"></i> ${escapeHtml(d.jobTitle)}</p><hr><p>📧 ${escapeHtml(d.email)}<br>📞 ${escapeHtml(d.phone)}<br>📍 ${escapeHtml(d.address)}</p>${wrapSection(`<h3>Skills</h3>${d.skills.map(s=>`<div>⚡ ${escapeHtml(s)}</div>`).join('')}`, 'skills')}</div>
+      <div style="padding:24px; background:white;">
+        ${wrapSection(`<p><strong>About</strong><br>${escapeHtml(d.summary)}</p>`, 'summary')}
+        ${wrapSection(`<h3>🎓 Education</h3>${d.education.map(e=>`<b>${escapeHtml(e.degree)}</b> – ${escapeHtml(e.institution)} (${escapeHtml(e.year)})<br>`).join('')}`, 'education')}
+        ${wrapSection(`<h3>💼 Work</h3>${d.experience.map(ex=>`<b>${escapeHtml(ex.title)}</b> @ ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})<br><small>${escapeHtml(ex.description)}</small><br><br>`).join('')}`, 'experience')}
+      </div>
+    </div>`,
+    // 3: Elegant Serif
+    (d) => `<div style="font-family:'Playfair Display',serif; max-width:800px; margin:0 auto; border:1px solid #e2d5c3; padding:32px;">
+      <h1 style="font-weight:700; text-align:center">${escapeHtml(d.fullName)}</h1><p style="text-align:center; letter-spacing:2px;">${escapeHtml(d.jobTitle)}</p>
+      <div style="text-align:center; border-top:1px solid; border-bottom:1px solid; padding:8px; margin-bottom:20px;">${escapeHtml(d.email)} | ${escapeHtml(d.phone)} | ${escapeHtml(d.address)}</div>
+      ${wrapSection(`<p style="font-style:italic">${escapeHtml(d.summary)}</p>`, 'summary')}
+      ${wrapSection(`<h3>Education</h3>${d.education.map(e=>`<p><strong>${escapeHtml(e.degree)}</strong>, ${escapeHtml(e.institution)} (${escapeHtml(e.year)})</p>`).join('')}`, 'education')}
+      ${wrapSection(`<h3>Experience</h3>${d.experience.map(ex=>`<p><strong>${escapeHtml(ex.title)}</strong> — ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})<br>${escapeHtml(ex.description)}</p>`).join('')}`, 'experience')}
+      ${wrapSection(`<h3>Expertise</h3><p>${d.skills.join(' · ')}</p>`, 'skills')}
+    </div>`,
+    // 4: Blue Horizon
+    (d) => `<div style="background:linear-gradient(145deg,#eef2ff,white); padding:28px; font-family:'Inter'">
+      <div style="background:#2563eb; color:white; padding:20px; border-radius:28px; margin-bottom:20px;"><h1>${escapeHtml(d.fullName)}</h1><p>${escapeHtml(d.jobTitle)}</p><div>📧 ${escapeHtml(d.email)} &nbsp; 📞 ${escapeHtml(d.phone)}</div></div>
+      <div style="margin:0">
+        ${wrapSection(`<p><strong>Profile</strong><br>${escapeHtml(d.summary)}</p>`, 'summary')}
+        ${wrapSection(`<h3>📚 Education</h3>${d.education.map(e=>`<div>${escapeHtml(e.degree)}<br><small>${escapeHtml(e.institution)}</small><br>${escapeHtml(e.year)}</div><br>`).join('')}`, 'education')}
+        ${wrapSection(`<h3>💻 Experience</h3>${d.experience.map(ex=>`<div><b>${escapeHtml(ex.title)}</b> at ${escapeHtml(ex.company)}<br><small>${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)}</small><p>${escapeHtml(ex.description)}</p></div>`).join('')}`, 'experience')}
+        ${wrapSection(`<h3>⚙️ Skills</h3>${d.skills.map(s=>`<span style="background:#dbeafe; padding:4px 12px; border-radius:20px; margin:4px; display:inline-block;">${escapeHtml(s)}</span>`).join('')}`, 'skills')}
+      </div>
+    </div>`,
+    // 5: Creative Bold
+    (d) => `<div style="background:#0f172a; color:#facc15; padding:28px; font-family: monospace?;">
+      <div style="background:#facc15; color:#0f172a; padding:12px; border-radius:12px; margin-bottom:20px;"><h1 style="margin:0">⚡ ${escapeHtml(d.fullName)}</h1><p>${escapeHtml(d.jobTitle)}</p></div>
+      <div style="margin-bottom:20px;">${escapeHtml(d.email)} • ${escapeHtml(d.phone)}<br>📍 ${escapeHtml(d.address)}</div>
+      ${wrapSection(`<p style="border-left:4px solid #facc15; padding-left:12px;">${escapeHtml(d.summary)}</p>`, 'summary')}
+      ${wrapSection(`<h3>🎓 Education</h3>${d.education.map(e=>`▪ ${escapeHtml(e.degree)} - ${escapeHtml(e.institution)} (${escapeHtml(e.year)})<br>`).join('')}`, 'education')}
+      ${wrapSection(`<h3>🏆 Experience</h3>${d.experience.map(ex=>`<b>> ${escapeHtml(ex.title)}</b> @ ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})<div>${escapeHtml(ex.description)}</div><br>`).join('')}`, 'experience')}
+      ${wrapSection(`<h3>🛠️ Tech Stack</h3>${d.skills.map(s=>`#${escapeHtml(s)} `).join('')}`, 'skills')}
+    </div>`,
+    // 6: Tech Monospace
+    (d) => `<div style="font-family:'Space Mono',monospace; background:#1e1e2f; color:#c0e0ff; padding:24px; border:1px solid #4b5563;">
+      <pre style="color:#ffd966; margin-bottom:16px;">${escapeHtml(d.fullName)} // ${escapeHtml(d.jobTitle)}</pre>
+      <div style="margin-bottom:20px;">${escapeHtml(d.email)} | ${escapeHtml(d.phone)} | ${escapeHtml(d.address)}</div>
+      ${wrapSection(`<p>// SUMMARY<br>${escapeHtml(d.summary)}</p>`, 'summary')}
+      ${wrapSection(`<p>// EDUCATION</p>${d.education.map(e=>`[${escapeHtml(e.degree)}] ${escapeHtml(e.institution)} (${escapeHtml(e.year)})`).join('<br>')}`, 'education')}
+      ${wrapSection(`<p>// WORK LOG</p>${d.experience.map(ex=>`>> ${escapeHtml(ex.title)} at ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})\n   ${escapeHtml(ex.description)}`).join('<br>')}`, 'experience')}
+      ${wrapSection(`<p>// SKILL MATRIX</p>${d.skills.map(s=>`> ${escapeHtml(s)}`).join('  ')}`, 'skills')}
+    </div>`,
+    // 7: Two-Column Balanced
+    (d) => `<div style="display:grid; grid-template-columns:1fr 1.8fr; gap:20px; font-family:'Inter'; background:#fff; padding:28px;">
+      <div><h2>${escapeHtml(d.fullName)}</h2><p>${escapeHtml(d.jobTitle)}</p><hr><div>📧 ${escapeHtml(d.email)}<br>📞 ${escapeHtml(d.phone)}<br>📍 ${escapeHtml(d.address)}</div>${wrapSection(`<h3>Skills</h3>${d.skills.map(s=>`<div>🔹 ${escapeHtml(s)}</div>`).join('')}`, 'skills')}</div>
+      <div>
+        ${wrapSection(`<p><strong>Profile</strong><br>${escapeHtml(d.summary)}</p>`, 'summary')}
+        ${wrapSection(`<h3>Education</h3>${d.education.map(e=>`<div><b>${escapeHtml(e.degree)}</b>, ${escapeHtml(e.institution)} (${escapeHtml(e.year)})</div>`).join('')}`, 'education')}
+        ${wrapSection(`<h3>Experience</h3>${d.experience.map(ex=>`<div><b>${escapeHtml(ex.title)}</b> | ${escapeHtml(ex.company)}<br><small>${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)}</small><p>${escapeHtml(ex.description)}</p></div>`).join('')}`, 'experience')}
+      </div>
+    </div>`,
+    // 8: Executive Luxury
+    (d) => `<div style="background:#faf6f0; font-family:'Playfair Display'; padding:32px; border-top:8px solid #b68b40;">
+      <div style="text-align:right"><h1>${escapeHtml(d.fullName)}</h1><p style="color:#7d5d42;">${escapeHtml(d.jobTitle)}</p></div>
+      <div style="display:flex; justify-content:space-between; border-bottom:1px solid #e0c8a8; padding:12px 0; margin-bottom:20px;">${escapeHtml(d.email)} | ${escapeHtml(d.phone)} | ${escapeHtml(d.address)}</div>
+      ${wrapSection(`<p style="margin-top:20px">“${escapeHtml(d.summary)}”</p>`, 'summary')}
+      ${wrapSection(`<h3>Education</h3>${d.education.map(e=>`<div>${escapeHtml(e.degree)}<br><small>${escapeHtml(e.institution)}</small><br>${escapeHtml(e.year)}</div><br>`).join('')}`, 'education')}
+      ${wrapSection(`<h3>Career</h3>${d.experience.map(ex=>`<div><b>${escapeHtml(ex.title)}</b>, ${escapeHtml(ex.company)}<div>${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)}<br>${escapeHtml(ex.description)}</div></div><br>`).join('')}`, 'experience')}
+      ${wrapSection(`<div><h3>Core Strengths</h3>${d.skills.map(s=>`<span style="border:1px solid #b68b40; padding:4px 12px; margin:4px; display:inline-block;">${escapeHtml(s)}</span>`).join('')}</div>`, 'skills')}
+    </div>`,
+    // 9: Clean Card Style
+    (d) => `<div style="background:#f4f9ff; display:flex; justify-content:center; padding:24px;"><div style="max-width:750px; background:white; border-radius:32px; padding:28px; box-shadow:0 12px 28px rgba(0,0,0,0.08);">
+      <h1 style="margin:0">${escapeHtml(d.fullName)}</h1><p style="color:#2c7da0;">${escapeHtml(d.jobTitle)}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.85rem; margin-bottom:20px;">✉️ ${escapeHtml(d.email)}  📞 ${escapeHtml(d.phone)}  📍 ${escapeHtml(d.address)}</div>
+      ${wrapSection(`<div style="background:#eef6fc; padding:12px; border-radius:24px;">${escapeHtml(d.summary)}</div>`, 'summary')}
+      ${wrapSection(`<h3>📖 Education</h3>${d.education.map(e=>`<div>🎓 ${escapeHtml(e.degree)} – ${escapeHtml(e.institution)} (${escapeHtml(e.year)})</div>`).join('')}`, 'education')}
+      ${wrapSection(`<h3>💼 Experience</h3>${d.experience.map(ex=>`<div><strong>${escapeHtml(ex.title)}</strong> @ ${escapeHtml(ex.company)} (${escapeHtml(ex.startDate)}-${escapeHtml(ex.endDate)})<div>${escapeHtml(ex.description)}</div></div><br>`).join('')}`, 'experience')}
+      ${wrapSection(`<div><h3>✨ Skills</h3>${d.skills.map(s=>`<span class="skill-badge" style="background:#e2eafc; border-radius:20px; padding:4px 12px; margin:3px; display:inline-block;">${escapeHtml(s)}</span>`).join('')}</div>`, 'skills')}
+    </div></div>`
+  ];
+
+  function updatePreview() {
+    const previewDiv = document.getElementById('resumePreview');
+    if (!previewDiv) return;
+    const renderFn = templatesRender[currentTemplate];
+    if (!renderFn) return;
+    let baseHtml = renderFn(resumeData);
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = baseHtml;
+    const resumeContainer = tempDiv.firstElementChild;
+    const { mainTarget, sideTarget, supportsColumnPlacement } = getPreviewLayoutTargets(resumeContainer);
+    preparePreviewDropZones(mainTarget, sideTarget);
+    applyBuiltInSectionLayout(resumeContainer, mainTarget, sideTarget);
+    const customHtml = generateCustomSectionsHTML(resumeData.customSections, supportsColumnPlacement ? 'main' : 'all');
+    const sideCustomHtml = supportsColumnPlacement ? generateCustomSectionsHTML(resumeData.customSections, 'side') : '';
+    if (customHtml) appendCustomSections(mainTarget, customHtml);
+    if (sideCustomHtml) appendCustomSections(sideTarget, sideCustomHtml);
+    previewDiv.innerHTML = tempDiv.innerHTML;
+    setupPreviewSectionDragDrop();
+  }
+
+  function appendCustomSections(target, html) {
+    if (!target || !html) return;
+    const customWrapper = document.createElement('div');
+    customWrapper.innerHTML = html;
+    if (customWrapper.firstChild) target.appendChild(customWrapper.firstChild);
+  }
+
+  function isColumnPlacementTemplate() {
+    return currentTemplate === 2 || currentTemplate === 7;
+  }
+
+  function getDefaultSectionPlacement(sectionId) {
+    if (isColumnPlacementTemplate() && sectionId === 'skills') return 'side';
+    return 'main';
+  }
+
+  function getSectionPlacement(sectionId) {
+    if (!isColumnPlacementTemplate()) return 'main';
+    return resumeData.sectionPlacement[sectionId] || getDefaultSectionPlacement(sectionId);
+  }
+
+  function getPreviewLayoutTargets(resumeContainer) {
+    const supportsColumnPlacement = isColumnPlacementTemplate();
+    let mainTarget = resumeContainer;
+    let sideTarget = null;
+    if (supportsColumnPlacement) {
+      sideTarget = resumeContainer?.firstElementChild || null;
+      mainTarget = resumeContainer?.lastElementChild || null;
+    } else if (currentTemplate === 4) {
+      mainTarget = resumeContainer?.lastElementChild || null;
+    } else if (currentTemplate === 9) {
+      mainTarget = resumeContainer?.firstElementChild || null;
+    }
+    return { mainTarget, sideTarget, supportsColumnPlacement };
+  }
+
+  function applyBuiltInSectionLayout(root, mainTarget, sideTarget) {
+    const sectionBlocks = Array.from(root?.querySelectorAll('.resume-section-block[data-section-id]') || []);
+    resumeData.sectionOrder.forEach(sectionId => {
+      const block = sectionBlocks.find(el => el.dataset.sectionId === sectionId);
+      if (!block) return;
+      const target = getSectionPlacement(sectionId) === 'side' ? sideTarget : mainTarget;
+      target?.appendChild(block);
+    });
+  }
+
+  function preparePreviewDropZones(mainTarget, sideTarget) {
+    [mainTarget, sideTarget].forEach((target, idx) => {
+      if (!target) return;
+      target.classList.add('resume-custom-drop-zone');
+      target.setAttribute('data-custom-placement', idx === 1 ? 'side' : 'main');
+    });
+  }
+
+  function moveBuiltInSection(sectionId, placement, targetSectionId = null, insertAfter = false) {
+    if (!resumeData.sectionOrder.includes(sectionId)) return;
+    if (sectionId === targetSectionId) return;
+    const nextOrder = resumeData.sectionOrder.filter(id => id !== sectionId);
+    if (isColumnPlacementTemplate()) {
+      resumeData.sectionPlacement[sectionId] = placement || 'main';
+    }
+    let insertIndex = -1;
+    if (targetSectionId && nextOrder.includes(targetSectionId)) {
+      insertIndex = nextOrder.indexOf(targetSectionId) + (insertAfter ? 1 : 0);
+    } else {
+      insertIndex = nextOrder.reduce((lastIndex, id, idx) => {
+        return getSectionPlacement(id) === placement ? idx + 1 : lastIndex;
+      }, nextOrder.length);
+    }
+    nextOrder.splice(insertIndex, 0, sectionId);
+    resumeData.sectionOrder = nextOrder;
+    updatePreview();
+  }
+
+  function setupPreviewSectionDragDrop() {
+    const previewDiv = document.getElementById('resumePreview');
+    if (!previewDiv) return;
+    const dropZones = previewDiv.querySelectorAll('.resume-custom-drop-zone');
+    previewDiv.querySelectorAll('.resume-section-block[data-section-id]').forEach(section => {
+      section.addEventListener('dragstart', (e) => {
+        section.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', `builtin:${section.dataset.sectionId}`);
+      });
+      section.addEventListener('dragend', () => {
+        section.classList.remove('dragging');
+      });
+      section.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+      section.addEventListener('drop', (e) => {
+        const data = e.dataTransfer.getData('text/plain');
+        if (!data.startsWith('builtin:')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const sectionId = data.replace('builtin:', '');
+        const box = section.getBoundingClientRect();
+        const insertAfter = e.clientY > box.top + box.height / 2;
+        const placement = section.closest('.resume-custom-drop-zone')?.dataset.customPlacement || 'main';
+        moveBuiltInSection(sectionId, placement, section.dataset.sectionId, insertAfter);
+      });
+    });
+    previewDiv.querySelectorAll('.resume-custom-section').forEach(section => {
+      section.addEventListener('dragstart', (e) => {
+        section.classList.add('dragging');
+        e.dataTransfer.setData('text/plain', `custom:${section.dataset.customIndex}`);
+      });
+      section.addEventListener('dragend', () => {
+        section.classList.remove('dragging');
+      });
+    });
+    dropZones.forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('drag-over');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const data = e.dataTransfer.getData('text/plain');
+        if (data.startsWith('builtin:')) {
+          moveBuiltInSection(data.replace('builtin:', ''), zone.dataset.customPlacement || 'main');
+          return;
+        }
+        if (data.startsWith('custom:')) {
+          const idx = parseInt(data.replace('custom:', ''));
+          if (Number.isNaN(idx) || !resumeData.customSections[idx]) return;
+          resumeData.customSections[idx].placement = zone.dataset.customPlacement || 'main';
+          renderCustomSectionsForm();
+          updatePreview();
+        }
+      });
+    });
+  }
+
+  // Setup dynamic buttons including custom section addition
+  function setupDynamicButtons() {
+    document.getElementById('addEducationBtn')?.addEventListener('click', () => {
+      resumeData.education.push({ degree: "New Degree", institution: "University", year: "2024" });
+      renderEducationForm();
+      updatePreview();
+    });
+    document.getElementById('addExperienceBtn')?.addEventListener('click', () => {
+      resumeData.experience.push({ title: "Role Title", company: "Company Name", startDate: "2023", endDate: "Present", description: "Describe responsibilities" });
+      renderExperienceForm();
+      updatePreview();
+    });
+    document.getElementById('addSkillBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('newSkillInput');
+      if (inp && inp.value.trim() !== "") {
+        resumeData.skills.push(inp.value.trim());
+        renderSkillsUI();
+        updatePreview();
+        inp.value = "";
+      }
+    });
+    document.getElementById('addCustomSectionBtn')?.addEventListener('click', () => {
+      resumeData.customSections.push({ title: "New Custom Section", content: "Add your achievements, certifications, or other details here.", placement: "main" });
+      renderCustomSectionsForm();
+      updatePreview();
+    });
+    document.getElementById('templateSelect')?.addEventListener('change', (e) => {
+      currentTemplate = parseInt(e.target.value);
+      updatePreview();
+    });
+    document.getElementById('downloadPDFbtn')?.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  function init() {
+    bindPersonalFields();
+    renderEducationForm();
+    renderExperienceForm();
+    renderSkillsUI();
+    renderCustomSectionsForm();
+    setupDynamicButtons();
+    updatePreview();
+    document.getElementById('templateSelect').value = "0";
+    currentTemplate = 0;
+  }
+  init();
+</script>
+</body>
+</html>
